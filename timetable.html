@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Quantum Work Tracker</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================
+   ROOT
+========================= */
+
+        :root {
+            --bg: #030712;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.08);
+            --cyan: #00e5ff;
+            --purple: #7c3aed;
+            --white: #ffffff;
+        }
+
+        /* =========================
+   RESET
+========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            overflow-x: hidden;
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* =========================
+   LOADER
+========================= */
+
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: #020617;
+            z-index: 99999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 1s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-ring {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid rgba(255, 255, 255, 0.08);
+            border-top: 5px solid var(--cyan);
+
+            animation: spin 1s linear infinite;
+
+            box-shadow:
+                0 0 30px var(--cyan),
+                0 0 80px var(--purple);
+        }
+
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* =========================
+   BACKGROUND
+========================= */
+
+        .background {
+            position: fixed;
+            inset: 0;
+            overflow: hidden;
+            z-index: -10;
+
+            background:
+                radial-gradient(circle at top left, #0ea5e955, transparent 30%),
+                radial-gradient(circle at bottom right, #7c3aed55, transparent 30%),
+                linear-gradient(to bottom, #020617, #030712, #000000);
+        }
+
+        .gradient-wave {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+
+            background:
+                linear-gradient(45deg,
+                    rgba(0, 229, 255, 0.12),
+                    rgba(124, 58, 237, 0.12),
+                    rgba(255, 255, 255, 0.03),
+                    rgba(0, 229, 255, 0.12));
+
+            filter: blur(80px);
+
+            animation: waveMove 18s linear infinite;
+        }
+
+        @keyframes waveMove {
+            0% {
+                transform: translate(-10%, -10%) rotate(0deg);
+            }
+
+            100% {
+                transform: translate(-15%, -15%) rotate(360deg);
+            }
+        }
+
+        /* =========================
+   ORBS
+========================= */
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+
+            animation: floatOrb 10s ease-in-out infinite alternate;
+        }
+
+        .orb1 {
+            width: 300px;
+            height: 300px;
+            background: #00e5ff;
+            top: 10%;
+            left: 5%;
+        }
+
+        .orb2 {
+            width: 400px;
+            height: 400px;
+            background: #7c3aed;
+            bottom: 10%;
+            right: 5%;
+        }
+
+        @keyframes floatOrb {
+
+            from {
+                transform: translateY(0px) translateX(0px);
+            }
+
+            to {
+                transform: translateY(80px) translateX(40px);
+            }
+
+        }
+
+        /* =========================
+   PARTICLES
+========================= */
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: white;
+            pointer-events: none;
+
+            animation: particleFloat linear infinite;
+        }
+
+        @keyframes particleFloat {
+
+            from {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+
+            30% {
+                opacity: 1;
+            }
+
+            to {
+                transform: translateY(-120vh) scale(1);
+                opacity: 0;
+            }
+
+        }
+
+        /* =========================
+   RAIN
+========================= */
+
+        .rain {
+            position: absolute;
+            width: 2px;
+            height: 120px;
+
+            background:
+                linear-gradient(transparent,
+                    rgba(255, 255, 255, 0.7));
+
+            opacity: 0.25;
+
+            animation: rain linear infinite;
+        }
+
+        @keyframes rain {
+
+            from {
+                transform: translateY(-120px);
+            }
+
+            to {
+                transform: translateY(120vh);
+            }
+
+        }
+
+        /* =========================
+   MOUSE LIGHT
+========================= */
+
+        .mouse-light {
+            position: fixed;
+
+            width: 400px;
+            height: 400px;
+
+            border-radius: 50%;
+
+            pointer-events: none;
+
+            background:
+                radial-gradient(circle,
+                    rgba(0, 229, 255, 0.16),
+                    transparent 70%);
+
+            transform: translate(-50%, -50%);
+
+            z-index: -1;
+
+            transition: 0.05s linear;
+        }
+
+        /* =========================
+   MAIN
+========================= */
+
+        .wrapper {
+            min-height: 100vh;
+
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            padding: 40px 20px;
+        }
+
+        .container {
+
+            width: 100%;
+            max-width: 1200px;
+
+            background: rgba(255, 255, 255, 0.05);
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(30px);
+
+            border-radius: 40px;
+
+            padding: 50px;
+
+            box-shadow:
+                0 10px 60px rgba(0, 0, 0, 0.5),
+                0 0 40px rgba(0, 229, 255, 0.08);
+
+            position: relative;
+
+            overflow: hidden;
+
+            animation: fadeUp 1.5s ease;
+        }
+
+        /* =========================
+   SHIMMER
+========================= */
+
+        .container::before {
+
+            content: '';
+
+            position: absolute;
+            inset: 0;
+
+            background:
+                linear-gradient(120deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.05),
+                    transparent);
+
+            transform: translateX(-100%);
+
+            animation: shimmer 6s linear infinite;
+        }
+
+        @keyframes shimmer {
+
+            100% {
+                transform: translateX(100%);
+            }
+
+        }
+
+        /* =========================
+   TITLE
+========================= */
+
+        h1 {
+
+            font-size: clamp(50px, 7vw, 90px);
+
+            text-align: center;
+
+            font-weight: 900;
+
+            background:
+                linear-gradient(to right,
+                    white,
+                    #00e5ff,
+                    #7c3aed);
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            text-shadow:
+                0 0 20px rgba(0, 229, 255, 0.3);
+
+            animation: glowText 5s ease infinite;
+        }
+
+        @keyframes glowText {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 15px #00e5ff);
+            }
+
+            50% {
+                filter: drop-shadow(0 0 40px #7c3aed);
+            }
+
+        }
+
+        .subtitle {
+
+            text-align: center;
+
+            color: #cbd5e1;
+
+            margin-top: 20px;
+
+            font-size: 20px;
+
+            line-height: 1.8;
+
+            max-width: 850px;
+
+            margin-inline: auto;
+        }
+
+        /* =========================
+   ELITE BADGE
+========================= */
+
+        .elite-badge {
+
+            margin: 40px auto 0;
+
+            width: max-content;
+
+            padding: 14px 30px;
+
+            border-radius: 60px;
+
+            background:
+                rgba(255, 255, 255, 0.05);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(20px);
+
+            font-size: 12px;
+
+            font-weight: 700;
+
+            letter-spacing: 4px;
+
+            color: #cbd5e1;
+
+            overflow: hidden;
+
+            box-shadow:
+                0 0 30px rgba(0, 229, 255, 0.08);
+
+            animation:
+                badgeFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes badgeFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-6px);
+            }
+
+        }
+
+        /* =========================
+   QUOTE SECTION
+========================= */
+
+        .quote-wrapper {
+
+            position: relative;
+
+            width: 100%;
+            max-width: 900px;
+
+            margin: 35px auto 0;
+
+            padding: 50px;
+
+            border-radius: 40px;
+
+            overflow: hidden;
+
+            background:
+                rgba(255, 255, 255, 0.05);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            backdrop-filter: blur(30px);
+
+            box-shadow:
+                0 15px 70px rgba(0, 0, 0, 0.45),
+                0 0 40px rgba(0, 229, 255, 0.08);
+
+            transition: 0.6s ease;
+
+            animation:
+                quoteFloat 7s ease-in-out infinite;
+        }
+
+        .quote-wrapper:hover {
+
+            transform:
+                translateY(-10px) scale(1.01);
+
+            box-shadow:
+                0 20px 90px rgba(0, 229, 255, 0.16);
+        }
+
+        .quote-background-glow {
+
+            position: absolute;
+
+            inset: -120px;
+
+            background:
+                radial-gradient(circle,
+                    rgba(0, 229, 255, 0.12),
+                    transparent 70%);
+
+            animation:
+                rotateGlow 14s linear infinite;
+        }
+
+        @keyframes rotateGlow {
+
+            100% {
+                transform: rotate(360deg);
+            }
+
+        }
+
+        .quote-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .quote-symbol {
+
+            font-size: 90px;
+
+            line-height: 1;
+
+            margin-bottom: 15px;
+
+            color: #00e5ff;
+
+            text-shadow:
+                0 0 25px rgba(0, 229, 255, 0.6);
+        }
+
+        .founder-quote {
+
+            font-size: clamp(28px, 3vw, 42px);
+
+            line-height: 1.8;
+
+            font-weight: 300;
+
+            color: white;
+        }
+
+        .quote-line {
+
+            width: 120px;
+            height: 2px;
+
+            margin-top: 35px;
+
+            background:
+                linear-gradient(to right,
+                    #00e5ff,
+                    #7c3aed);
+
+            border-radius: 10px;
+        }
+
+        .founder-info {
+            margin-top: 30px;
+        }
+
+        .founder-name {
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            letter-spacing: 3px;
+
+            color: #00e5ff;
+
+            text-transform: uppercase;
+        }
+
+        .founder-role {
+
+            margin-top: 12px;
+
+            color: #cbd5e1;
+
+            font-size: 15px;
+
+            letter-spacing: 2px;
+        }
+
+        @keyframes quoteFloat {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+        }
+
+        /* =========================
+   STATS
+========================= */
+
+        .stats {
+
+            margin-top: 60px;
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(auto-fit, minmax(250px, 1fr));
+
+            gap: 25px;
+        }
+
+        .card {
+
+            background:
+                rgba(255, 255, 255, 0.05);
+
+            border:
+                1px solid rgba(255, 255, 255, 0.08);
+
+            border-radius: 30px;
+
+            padding: 35px;
+
+            backdrop-filter: blur(20px);
+
+            transition: 0.5s ease;
+
+            animation: floatCard 6s ease-in-out infinite;
+        }
+
+        .card:hover {
+
+            transform:
+                translateY(-12px) rotateX(4deg) rotateY(4deg);
+
+            box-shadow:
+                0 20px 60px rgba(0, 229, 255, 0.25);
+        }
+
+        .card h2 {
+
+            font-size: 50px;
+
+            margin-top: 15px;
+
+            color: var(--cyan);
+        }
+
+        .card p {
+
+            color: #d1d5db;
+
+            letter-spacing: 1px;
+        }
+
+        @keyframes floatCard {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+
+        }
+
+        /* =========================
+   TIMER
+========================= */
+
+        .timer {
+
+            text-align: center;
+
+            margin-top: 50px;
+
+            font-size: clamp(45px, 6vw, 90px);
+
+            font-weight: 900;
+
+            color: white;
+
+            text-shadow:
+                0 0 20px rgba(0, 229, 255, 0.6);
+
+            animation: pulse 3s ease infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.02);
+            }
+
+        }
+
+        /* =========================
+   BUTTONS
+========================= */
+
+        .buttons {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 20px;
+
+            flex-wrap: wrap;
+
+            margin-top: 40px;
+        }
+
+        button {
+
+            padding: 18px 38px;
+
+            border: none;
+
+            border-radius: 60px;
+
+            cursor: pointer;
+
+            font-size: 18px;
+
+            font-weight: 700;
+
+            position: relative;
+
+            overflow: hidden;
+
+            color: white;
+
+            transition: 0.4s ease;
+        }
+
+        button:hover {
+            transform: translateY(-6px) scale(1.05);
+        }
+
+        .start {
+            background:
+                linear-gradient(135deg, #00e5ff, #2563eb);
+        }
+
+        .pause {
+            background:
+                linear-gradient(135deg, #f59e0b, #ef4444);
+        }
+
+        .reset {
+            background:
+                linear-gradient(135deg, #7c3aed, #ec4899);
+        }
+
+        /* =========================
+   BOXES
+========================= */
+
+        .boxes {
+
+            margin-top: 60px;
+
+            display: grid;
+
+            grid-template-columns: repeat(10, 1fr);
+
+            gap: 12px;
+        }
+
+        .box {
+
+            height: 55px;
+
+            border-radius: 14px;
+
+            background: rgba(255, 255, 255, 0.04);
+
+            border: 1px solid rgba(255, 255, 255, 0.08);
+
+            transition: 0.5s ease;
+        }
+
+        .box.filled {
+
+            background:
+                linear-gradient(135deg,
+                    #00e5ff,
+                    #7c3aed);
+
+            box-shadow:
+                0 0 25px rgba(0, 229, 255, 0.7);
+
+            transform: scale(1.05);
+        }
+
+        /* =========================
+   WEEK INFO
+========================= */
+
+        .week-info {
+
+            text-align: center;
+
+            margin-top: 40px;
+
+            color: #cbd5e1;
+
+            font-size: 18px;
+
+            line-height: 1.7;
+        }
+
+        /* =========================
+   FADE
+========================= */
+
+        @keyframes fadeUp {
+
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0px);
+            }
+
+        }
+
+        /* =========================
+   MOBILE
+========================= */
+
+        @media(max-width:768px) {
+
+            .container {
+                padding: 30px;
+            }
+
+            .boxes {
+                grid-template-columns: repeat(5, 1fr);
+            }
+
+            .quote-wrapper {
+                padding: 35px 25px;
+            }
+
+            .founder-quote {
+                font-size: 24px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="loader">
+        <div class="loader-ring"></div>
+    </div>
+
+    <div class="background">
+        <div class="gradient-wave"></div>
+    </div>
+
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+
+    <div class="mouse-light"></div>
+
+    <div class="wrapper">
+
+        <div class="container">
+
+            <h1>QUANTUM WORK</h1>
+
+            <div class="subtitle">
+                Elite deep-work tracking system engineered for consistency,
+                discipline, and high-performance execution.
+            </div>
+
+            <div class="elite-badge">
+                ELITE PERFORMANCE SYSTEM
+            </div>
+
+            <div class="quote-wrapper">
+
+                <div class="quote-background-glow"></div>
+
+                <div class="quote-content">
+
+                    <div class="quote-symbol">❝</div>
+
+                    <p class="founder-quote">
+                        “Today is hard, tomorrow will be worse,
+                        but the day after tomorrow will be sunshine.”
+                    </p>
+
+                    <div class="quote-line"></div>
+
+                    <div class="founder-info">
+
+                        <div class="founder-name">
+                            JACK MA
+                        </div>
+
+                        <div class="founder-role">
+                            Founder • Visionary • Long-Term Builder
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="stats">
+
+                <div class="card">
+                    <p>TOTAL HOURS</p>
+                    <h2 id="hoursWorked">0.00</h2>
+                </div>
+
+                <div class="card">
+                    <p>WEEKLY GOAL</p>
+                    <h2>60</h2>
+                </div>
+
+                <div class="card">
+                    <p>REMAINING</p>
+                    <h2 id="remaining">60.00</h2>
+                </div>
+
+            </div>
+
+            <div class="timer" id="timer">
+                00:00:00
+            </div>
+
+            <div class="buttons">
+
+                <button class="start" onclick="startTimer()">
+                    START
+                </button>
+
+                <button class="pause" onclick="pauseTimer()">
+                    PAUSE
+                </button>
+
+                <button class="reset" onclick="resetWeek()">
+                    RESET
+                </button>
+
+            </div>
+
+            <div class="boxes" id="boxes"></div>
+
+            <div class="week-info" id="weekInfo"></div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        /* LOADER */
+
+        window.addEventListener('load', () => {
+
+            setTimeout(() => {
+                document.querySelector('.loader')
+                    .classList.add('hidden');
+            }, 1500);
+
+        });
+
+        /* PARTICLES */
+
+        for (let i = 0; i < 120; i++) {
+
+            const particle = document.createElement('div');
+
+            particle.classList.add('particle');
+
+            const size = Math.random() * 4 + 1;
+
+            particle.style.width = size + 'px';
+            particle.style.height = size + 'px';
+
+            particle.style.left = Math.random() * 100 + 'vw';
+
+            particle.style.animationDuration =
+                (Math.random() * 15 + 10) + 's';
+
+            particle.style.animationDelay =
+                Math.random() * 10 + 's';
+
+            particle.style.opacity = Math.random();
+
+            document.body.appendChild(particle);
+        }
+
+        /* RAIN */
+
+        for (let i = 0; i < 160; i++) {
+
+            const rain = document.createElement('div');
+
+            rain.classList.add('rain');
+
+            rain.style.left = Math.random() * 100 + 'vw';
+
+            rain.style.animationDuration =
+                (Math.random() * 1 + 0.5) + 's';
+
+            rain.style.animationDelay =
+                Math.random() * 5 + 's';
+
+            document.body.appendChild(rain);
+        }
+
+        /* MOUSE LIGHT */
+
+        const light = document.querySelector('.mouse-light');
+
+        document.addEventListener('mousemove', (e) => {
+
+            light.style.left = e.clientX + 'px';
+            light.style.top = e.clientY + 'px';
+
+        });
+
+        /* TRACKER */
+
+        const GOAL_HOURS = 60;
+
+        let timerInterval;
+        let running = false;
+
+        let totalMilliseconds =
+            Number(localStorage.getItem("totalMilliseconds")) || 0;
+
+        let weekStart =
+            localStorage.getItem("weekStart") || null;
+
+        let startTime =
+            Number(localStorage.getItem("startTime")) || null;
+
+        if (startTime && localStorage.getItem("running") === "true") {
+            running = true;
+            startTimer(true);
+        }
+
+        const boxesContainer =
+            document.getElementById("boxes");
+
+        for (let i = 0; i < GOAL_HOURS; i++) {
+
+            const box = document.createElement("div");
+
+            box.classList.add("box");
+
+            boxesContainer.appendChild(box);
+        }
+
+        function updateUI() {
+
+            const totalSeconds =
+                Math.floor(totalMilliseconds / 1000);
+
+            const hrs =
+                Math.floor(totalSeconds / 3600);
+
+            const mins =
+                Math.floor((totalSeconds % 3600) / 60);
+
+            const secs =
+                totalSeconds % 60;
+
+            document.getElementById("timer").innerText =
+                `${String(hrs).padStart(2, "0")}:` +
+                `${String(mins).padStart(2, "0")}:` +
+                `${String(secs).padStart(2, "0")}`;
+
+            const workedHours =
+                totalMilliseconds / (1000 * 60 * 60);
+
+            document.getElementById("hoursWorked")
+                .innerText = workedHours.toFixed(2);
+
+            document.getElementById("remaining")
+                .innerText =
+                Math.max(0, GOAL_HOURS - workedHours).toFixed(2);
+
+            const completedBoxes =
+                Math.floor(workedHours);
+
+            const allBoxes =
+                document.querySelectorAll(".box");
+
+            allBoxes.forEach((box, index) => {
+
+                if (index < completedBoxes) {
+                    box.classList.add("filled");
+                }
+
+                else {
+                    box.classList.remove("filled");
+                }
+
+            });
+
+            if (weekStart) {
+
+                const start = new Date(weekStart);
+
+                const end = new Date(start);
+
+                end.setDate(end.getDate() + 7);
+
+                document.getElementById("weekInfo")
+                    .innerText =
+                    `Week Started: ${start.toLocaleString()}
+        | Ends: ${end.toLocaleString()}`;
+            }
+        }
+
+        function startTimer(resume = false) {
+
+            if (running && !resume) return;
+
+            running = true;
+
+            if (!weekStart) {
+
+                weekStart =
+                    new Date().toISOString();
+
+                localStorage.setItem(
+                    "weekStart",
+                    weekStart
+                );
+            }
+
+            startTime = Date.now();
+
+            localStorage.setItem(
+                "startTime",
+                startTime
+            );
+
+            localStorage.setItem(
+                "running",
+                "true"
+            );
+
+            timerInterval = setInterval(() => {
+
+                totalMilliseconds += 1000;
+
+                localStorage.setItem(
+                    "totalMilliseconds",
+                    totalMilliseconds
+                );
+
+                updateUI();
+
+            }, 1000);
+
+        }
+
+        function pauseTimer() {
+
+            if (!running) return;
+
+            running = false;
+
+            clearInterval(timerInterval);
+
+            localStorage.setItem(
+                "running",
+                "false"
+            );
+
+            updateUI();
+        }
+
+        function resetWeek() {
+
+            if (confirm("Reset weekly progress?")) {
+
+                clearInterval(timerInterval);
+
+                running = false;
+
+                totalMilliseconds = 0;
+
+                weekStart = null;
+
+                localStorage.clear();
+
+                updateUI();
+            }
+        }
+
+        updateUI();
+
+    </script>
+
+</body>
+
+</html>
