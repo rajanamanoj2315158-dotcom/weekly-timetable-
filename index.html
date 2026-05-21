@@ -4,28 +4,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Quantum Work Tracker</title>
+    <title>Manoj Timetable</title>
 
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 
     <style>
-        /* =========================
-   ROOT
-========================= */
-
         :root {
             --bg: #030712;
             --glass: rgba(255, 255, 255, 0.05);
             --border: rgba(255, 255, 255, 0.08);
             --cyan: #00e5ff;
             --purple: #7c3aed;
-            --white: #ffffff;
         }
-
-        /* =========================
-   RESET
-========================= */
 
         * {
             margin: 0;
@@ -45,9 +35,7 @@
             min-height: 100vh;
         }
 
-        /* =========================
-   LOADER
-========================= */
+        /* LOADER */
 
         .loader {
             position: fixed;
@@ -85,9 +73,7 @@
             }
         }
 
-        /* =========================
-   BACKGROUND
-========================= */
+        /* BACKGROUND */
 
         .background {
             position: fixed;
@@ -128,9 +114,7 @@
             }
         }
 
-        /* =========================
-   ORBS
-========================= */
+        /* ORBS */
 
         .orb {
             position: absolute;
@@ -169,9 +153,7 @@
 
         }
 
-        /* =========================
-   PARTICLES
-========================= */
+        /* PARTICLES */
 
         .particle {
             position: absolute;
@@ -200,9 +182,7 @@
 
         }
 
-        /* =========================
-   RAIN
-========================= */
+        /* RAIN */
 
         .rain {
             position: absolute;
@@ -230,9 +210,7 @@
 
         }
 
-        /* =========================
-   MOUSE LIGHT
-========================= */
+        /* MOUSE LIGHT */
 
         .mouse-light {
             position: fixed;
@@ -256,9 +234,7 @@
             transition: 0.05s linear;
         }
 
-        /* =========================
-   MAIN
-========================= */
+        /* MAIN */
 
         .wrapper {
             min-height: 100vh;
@@ -296,10 +272,6 @@
             animation: fadeUp 1.5s ease;
         }
 
-        /* =========================
-   SHIMMER
-========================= */
-
         .container::before {
 
             content: '';
@@ -326,9 +298,7 @@
 
         }
 
-        /* =========================
-   TITLE
-========================= */
+        /* TITLE */
 
         h1 {
 
@@ -338,6 +308,10 @@
 
             font-weight: 900;
 
+            letter-spacing: 4px;
+
+            text-transform: uppercase;
+
             background:
                 linear-gradient(to right,
                     white,
@@ -346,9 +320,6 @@
 
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-
-            text-shadow:
-                0 0 20px rgba(0, 229, 255, 0.3);
 
             animation: glowText 5s ease infinite;
         }
@@ -370,11 +341,11 @@
 
             text-align: center;
 
-            color: #cbd5e1;
+            color: #dbeafe;
 
             margin-top: 20px;
 
-            font-size: 20px;
+            font-size: 22px;
 
             line-height: 1.8;
 
@@ -383,9 +354,7 @@
             margin-inline: auto;
         }
 
-        /* =========================
-   ELITE BADGE
-========================= */
+        /* BADGE */
 
         .elite-badge {
 
@@ -413,31 +382,11 @@
 
             color: #cbd5e1;
 
-            overflow: hidden;
-
             box-shadow:
                 0 0 30px rgba(0, 229, 255, 0.08);
-
-            animation:
-                badgeFloat 5s ease-in-out infinite;
         }
 
-        @keyframes badgeFloat {
-
-            0%,
-            100% {
-                transform: translateY(0px);
-            }
-
-            50% {
-                transform: translateY(-6px);
-            }
-
-        }
-
-        /* =========================
-   QUOTE SECTION
-========================= */
+        /* QUOTES */
 
         .quote-wrapper {
 
@@ -465,20 +414,6 @@
             box-shadow:
                 0 15px 70px rgba(0, 0, 0, 0.45),
                 0 0 40px rgba(0, 229, 255, 0.08);
-
-            transition: 0.6s ease;
-
-            animation:
-                quoteFloat 7s ease-in-out infinite;
-        }
-
-        .quote-wrapper:hover {
-
-            transform:
-                translateY(-10px) scale(1.01);
-
-            box-shadow:
-                0 20px 90px rgba(0, 229, 255, 0.16);
         }
 
         .quote-background-glow {
@@ -518,9 +453,6 @@
             margin-bottom: 15px;
 
             color: #00e5ff;
-
-            text-shadow:
-                0 0 25px rgba(0, 229, 255, 0.6);
         }
 
         .founder-quote {
@@ -545,8 +477,6 @@
                 linear-gradient(to right,
                     #00e5ff,
                     #7c3aed);
-
-            border-radius: 10px;
         }
 
         .founder-info {
@@ -577,22 +507,15 @@
             letter-spacing: 2px;
         }
 
-        @keyframes quoteFloat {
+        #quoteText,
+        #quoteAuthor {
 
-            0%,
-            100% {
-                transform: translateY(0px);
-            }
-
-            50% {
-                transform: translateY(-10px);
-            }
-
+            transition:
+                opacity 0.5s ease,
+                transform 0.5s ease;
         }
 
-        /* =========================
-   STATS
-========================= */
+        /* STATS */
 
         .stats {
 
@@ -621,14 +544,12 @@
             backdrop-filter: blur(20px);
 
             transition: 0.5s ease;
-
-            animation: floatCard 6s ease-in-out infinite;
         }
 
         .card:hover {
 
             transform:
-                translateY(-12px) rotateX(4deg) rotateY(4deg);
+                translateY(-12px);
 
             box-shadow:
                 0 20px 60px rgba(0, 229, 255, 0.25);
@@ -650,22 +571,7 @@
             letter-spacing: 1px;
         }
 
-        @keyframes floatCard {
-
-            0%,
-            100% {
-                transform: translateY(0px);
-            }
-
-            50% {
-                transform: translateY(-10px);
-            }
-
-        }
-
-        /* =========================
-   TIMER
-========================= */
+        /* TIMER */
 
         .timer {
 
@@ -681,26 +587,9 @@
 
             text-shadow:
                 0 0 20px rgba(0, 229, 255, 0.6);
-
-            animation: pulse 3s ease infinite;
         }
 
-        @keyframes pulse {
-
-            0%,
-            100% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.02);
-            }
-
-        }
-
-        /* =========================
-   BUTTONS
-========================= */
+        /* BUTTONS */
 
         .buttons {
 
@@ -729,10 +618,6 @@
 
             font-weight: 700;
 
-            position: relative;
-
-            overflow: hidden;
-
             color: white;
 
             transition: 0.4s ease;
@@ -752,14 +637,7 @@
                 linear-gradient(135deg, #f59e0b, #ef4444);
         }
 
-        .reset {
-            background:
-                linear-gradient(135deg, #7c3aed, #ec4899);
-        }
-
-        /* =========================
-   BOXES
-========================= */
+        /* BOXES */
 
         .boxes {
 
@@ -798,9 +676,7 @@
             transform: scale(1.05);
         }
 
-        /* =========================
-   WEEK INFO
-========================= */
+        /* WEEK INFO */
 
         .week-info {
 
@@ -814,28 +690,6 @@
 
             line-height: 1.7;
         }
-
-        /* =========================
-   FADE
-========================= */
-
-        @keyframes fadeUp {
-
-            from {
-                opacity: 0;
-                transform: translateY(60px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0px);
-            }
-
-        }
-
-        /* =========================
-   MOBILE
-========================= */
 
         @media(max-width:768px) {
 
@@ -857,6 +711,7 @@
 
         }
     </style>
+
 </head>
 
 <body>
@@ -878,15 +733,27 @@
 
         <div class="container">
 
-            <h1>QUANTUM WORK</h1>
+            <h1>MANOJ TIMETABLE</h1>
 
             <div class="subtitle">
-                Elite deep-work tracking system engineered for consistency,
-                discipline, and high-performance execution.
+
+                The only success is to work hard.
+                No shortcuts.
+                No rewards.
+                No excuses.
+
+                Respect the time.
+                Respect the process.
+                Respect the work.
+
+                Every hour matters.
+                Every week matters.
+                Consistency creates greatness.
+
             </div>
 
             <div class="elite-badge">
-                ELITE PERFORMANCE SYSTEM
+                BUILT FOR CONSISTENCY • DISCIPLINE • EXECUTION
             </div>
 
             <div class="quote-wrapper">
@@ -897,21 +764,20 @@
 
                     <div class="quote-symbol">❝</div>
 
-                    <p class="founder-quote">
-                        “Today is hard, tomorrow will be worse,
-                        but the day after tomorrow will be sunshine.”
+                    <p class="founder-quote" id="quoteText">
+                        “Wake up before your excuses do.”
                     </p>
 
                     <div class="quote-line"></div>
 
                     <div class="founder-info">
 
-                        <div class="founder-name">
+                        <div class="founder-name" id="quoteAuthor">
                             JACK MA
                         </div>
 
                         <div class="founder-role">
-                            Founder • Visionary • Long-Term Builder
+                            Discipline • Vision • Long-Term Thinking
                         </div>
 
                     </div>
@@ -951,10 +817,6 @@
 
                 <button class="pause" onclick="pauseTimer()">
                     PAUSE
-                </button>
-
-                <button class="reset" onclick="resetWeek()">
-                    RESET
                 </button>
 
             </div>
@@ -1047,12 +909,21 @@
             Number(localStorage.getItem("totalMilliseconds")) || 0;
 
         let weekStart =
-            localStorage.getItem("weekStart") || null;
+            localStorage.getItem("weekStart");
 
-        let startTime =
-            Number(localStorage.getItem("startTime")) || null;
+        if (!weekStart) {
 
-        if (startTime && localStorage.getItem("running") === "true") {
+            weekStart =
+                new Date().toISOString();
+
+            localStorage.setItem(
+                "weekStart",
+                weekStart
+            );
+        }
+
+        if (localStorage.getItem("running") === "true") {
+
             running = true;
             startTimer(true);
         }
@@ -1116,19 +987,17 @@
 
             });
 
-            if (weekStart) {
+            const start = new Date(weekStart);
 
-                const start = new Date(weekStart);
+            const end = new Date(start);
 
-                const end = new Date(start);
+            end.setDate(end.getDate() + 7);
 
-                end.setDate(end.getDate() + 7);
+            document.getElementById("weekInfo")
+                .innerText =
+                `Week Started: ${start.toLocaleString()}
+        | Week Ends: ${end.toLocaleString()}`;
 
-                document.getElementById("weekInfo")
-                    .innerText =
-                    `Week Started: ${start.toLocaleString()}
-        | Ends: ${end.toLocaleString()}`;
-            }
         }
 
         function startTimer(resume = false) {
@@ -1136,24 +1005,6 @@
             if (running && !resume) return;
 
             running = true;
-
-            if (!weekStart) {
-
-                weekStart =
-                    new Date().toISOString();
-
-                localStorage.setItem(
-                    "weekStart",
-                    weekStart
-                );
-            }
-
-            startTime = Date.now();
-
-            localStorage.setItem(
-                "startTime",
-                startTime
-            );
 
             localStorage.setItem(
                 "running",
@@ -1191,23 +1042,77 @@
             updateUI();
         }
 
-        function resetWeek() {
+        /* QUOTES */
 
-            if (confirm("Reset weekly progress?")) {
+        const quotes = [
 
-                clearInterval(timerInterval);
+            {
+                text: "Wake up before your excuses do.",
+                author: "JACK MA"
+            },
 
-                running = false;
+            {
+                text: "Today is hard, tomorrow will be worse, but the day after tomorrow will be sunshine.",
+                author: "JACK MA"
+            },
 
-                totalMilliseconds = 0;
+            {
+                text: "If you don’t give up, you still have a chance.",
+                author: "JACK MA"
+            },
 
-                weekStart = null;
+            {
+                text: "Respect the time. Respect the process.",
+                author: "DISCIPLINE"
+            },
 
-                localStorage.clear();
+            {
+                text: "Success is built when nobody is watching.",
+                author: "FOUNDER MINDSET"
+            },
 
-                updateUI();
+            {
+                text: "While others sleep, builders keep moving.",
+                author: "ELITE MINDSET"
             }
+
+        ];
+
+        let currentQuote = 0;
+
+        function rotateQuotes() {
+
+            const quoteText =
+                document.getElementById("quoteText");
+
+            const quoteAuthor =
+                document.getElementById("quoteAuthor");
+
+            quoteText.style.opacity = 0;
+            quoteAuthor.style.opacity = 0;
+
+            setTimeout(() => {
+
+                currentQuote++;
+
+                if (currentQuote >= quotes.length) {
+                    currentQuote = 0;
+                }
+
+                quoteText.innerText =
+                    `“${quotes[currentQuote].text}”`;
+
+                quoteAuthor.innerText =
+                    quotes[currentQuote].author;
+
+                quoteText.style.opacity = 1;
+                quoteAuthor.style.opacity = 1;
+
+            }, 500);
+
         }
+
+        setInterval(rotateQuotes, 5000);
 
         updateUI();
 
